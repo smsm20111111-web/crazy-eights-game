@@ -1,0 +1,48 @@
+name: Build CrazyEights Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build and Sign CrazyEights.apk
+        run: |
+          sed -i 's/\r$//' android/build_apk.sh
+          chmod +x android/build_apk.sh
+          bash android/build_apk.sh
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CrazyEights-APK
+          path: dist/CrazyEights.apk
+          if-no-files-found: error
+
+      - name: Publish CrazyEights.apk to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="latest"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/CrazyEights.apk --clobber
+          else
+            gh release create "$TAG" dist/CrazyEights.apk \
+              --title "Crazy Eights Android APK" \
+              --notes "Download CrazyEights.apk below and tap it on any Android phone to install! Includes Solo AI, Pass & Play (2-4 players on 1 phone), and Wi-Fi Multiplayer Rooms (2-4 phones)."
+          fi

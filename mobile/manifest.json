@@ -1,0 +1,22 @@
+{
+  "name": "Crazy Eights — الثمانية المجنونة",
+  "short_name": "Crazy 8s",
+  "description": "Mobile Crazy Eights card game with special powers (7 Skip, 10 Reverse, 1 Draw+Skip, 8 Wild)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#092618",
+  "theme_color": "#0A2117",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
